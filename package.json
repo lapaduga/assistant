@@ -1,0 +1,50 @@
+{
+  "name": "agentic-file-assistant",
+  "version": "1.0.0",
+  "description": "AI assistant for local project file operations with agentic loop",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "lint": "eslint src/ --ext .ts",
+    "format": "prettier --write src/**/*.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "diff": "^7.0.0",
+    "diff2html": "^3.4.48",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "glob": "^11.0.0",
+    "helmet": "^8.0.0",
+    "ignore": "^6.0.0",
+    "ws": "^8.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/body-parser": "^1.19.6",
+    "@types/cors": "^2.8.17",
+    "@types/diff": "^6.0.0",
+    "@types/express": "^4.17.21",
+    "@types/http-errors": "^2.0.5",
+    "@types/node": "^22.5.0",
+    "@types/qs": "^6.15.1",
+    "@types/range-parser": "^1.2.7",
+    "@types/send": "^1.2.1",
+    "@types/ws": "^8.5.12",
+    "@typescript-eslint/eslint-plugin": "^8.4.0",
+    "@typescript-eslint/parser": "^8.4.0",
+    "eslint": "^9.10.0",
+    "prettier": "^3.3.3",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^2.0.5"
+  }
+}

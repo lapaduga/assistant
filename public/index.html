@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic File Assistant</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/diff2html/bundles/css/diff2html.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <h1>Agentic File Assistant</h1>
+      <div id="connection-status" class="status-dot disconnected"></div>
+    </header>
+
+    <main id="main">
+      <aside id="sidebar">
+        <div id="agent-status">
+          <h3>Agent Status</h3>
+          <div id="agent-pipeline">
+            <div class="agent-step" data-state="IDLE">
+              <span class="step-icon">🤖</span>
+              <span class="step-label">Thinking</span>
+            </div>
+            <div class="agent-step" data-state="IDLE">
+              <span class="step-icon">⚙️</span>
+              <span class="step-label">Working</span>
+            </div>
+            <div class="agent-step" data-state="IDLE">
+              <span class="step-icon">✅</span>
+              <span class="step-label">Done</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="tool-status" class="hidden">
+          <h3>Current Tool</h3>
+          <div id="tool-detail">
+            <span id="tool-name"></span>
+            <span id="tool-args"></span>
+          </div>
+        </div>
+
+        <div id="activity-log">
+          <h3>Activity</h3>
+          <ul id="activity-list"></ul>
+        </div>
+
+        <div id="files-panel">
+          <h3>Files Used</h3>
+          <ul id="files-list"></ul>
+        </div>
+
+        <div id="sessions-panel">
+          <h3>Session History</h3>
+          <ul id="sessions-list"></ul>
+        </div>
+
+      </aside>
+
+      <section id="chat-section">
+        <div id="chat-messages"></div>
+
+        <div id="diff-container" class="hidden">
+          <div id="diff-header">
+            <h3>Pending Changes</h3>
+            <div id="diff-actions">
+              <button id="btn-apply" class="btn btn-success">Apply</button>
+              <button id="btn-reject" class="btn btn-danger">Reject</button>
+              <button id="btn-edit-manual" class="btn btn-secondary">Edit Manually</button>
+            </div>
+          </div>
+          <div id="diff-output"></div>
+        </div>
+
+        <div id="input-area">
+          <form id="goal-form">
+            <textarea id="goal-input" placeholder="Describe what you want to do with the project files..." rows="3"></textarea>
+            <button type="submit" id="btn-submit" class="btn btn-primary">
+              <span id="btn-text">Send</span>
+              <span id="btn-spinner" class="hidden spinner"></span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/diff2html/bundles/js/diff2html.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

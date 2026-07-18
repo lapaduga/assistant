@@ -1,0 +1,23 @@
+{
+  "targetProjectPath": "C:\\defined\\lebedevs",
+  "port": 3000,
+  "llm": {
+    "provider": "deepseek",
+    "model": "deepseek-v4-pro",
+    "maxTokens": 32768
+  },
+  "orchestrator": {
+    "maxCorrectionIterations": 3,
+    "toolCallTimeout": 30000
+  },
+  "security": {
+    "secretPatterns": [
+      "(?i)(api[_-]?key|apikey)\\s*[:=]\\s*['\"][^'\"]+['\"]",
+      "(?i)(password|passwd|pwd)\\s*[:=]\\s*['\"][^'\"]+['\"]",
+      "(?i)(token|secret|auth)\\s*[:=]\\s*['\"][^'\"]+['\"]",
+      "-----BEGIN (RSA |EC )?PRIVATE KEY-----",
+      "(?i)bearer\\s+[a-zA-Z0-9\\-_\\.]+"
+    ],
+    "maxFileSizeBytes": 1048576
+  }
+}
